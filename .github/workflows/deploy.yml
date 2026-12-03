@@ -28,7 +28,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build Angular app for GitHub Pages
-        run: npx ng build --configuration production --base-href /mr.jp-marriage/
+        run: |
+          if [ -f CNAME ]; then
+            npx ng build --configuration production --base-href /
+            cp CNAME dist/mr-jp-marriage/browser/CNAME
+          else
+            npx ng build --configuration production --base-href /mr.jp-marriage/
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
