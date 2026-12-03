@@ -1,0 +1,67 @@
+<div class="yt-hidden-host" aria-hidden="true">
+  <div id="yt-wedding-player"></div>
+</div>
+
+<div class="music-dock" role="region" aria-label="Wedding Background Music Controls">
+  @if (showVolume) {
+    <div class="volume-popover">
+      <p class="track-name">{{ audioConfig.trackTitle }}</p>
+      <label class="volume-label" for="music-volume">
+        Volume ({{ (volume * 100).toFixed(0) }}%)
+      </label>
+      <input
+        id="music-volume"
+        type="range"
+        min="0"
+        max="1"
+        step="0.05"
+        [value]="volume"
+        (input)="onVolumeChange($event)"
+        aria-label="Background music volume"
+      />
+      <a
+        class="yt-source-link"
+        [href]="audioConfig.youtubeUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Listen on YouTube &#8599;
+      </a>
+    </div>
+  }
+
+  <div class="music-pill">
+    <button
+      type="button"
+      class="music-toggle"
+      [class.is-playing]="isPlaying"
+      (click)="toggleMusic()"
+      [attr.aria-pressed]="isPlaying"
+      [attr.aria-label]="isPlaying ? 'Turn background music off' : 'Turn background music on'"
+    >
+      <span class="music-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="music-status">
+        {{ isPlaying ? 'Music ON' : 'Music OFF' }}
+      </span>
+    </button>
+
+    <button
+      type="button"
+      class="volume-btn"
+      (click)="toggleVolumePanel()"
+      [attr.aria-expanded]="showVolume"
+      aria-label="Adjust music volume"
+      title="Volume & song info"
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      </svg>
+    </button>
+  </div>
+</div>

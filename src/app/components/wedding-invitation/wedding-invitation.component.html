@@ -1,0 +1,41 @@
+<section class="invitation-section" id="invitation" aria-labelledby="invitation-heading">
+  <div class="section-shell">
+    <div class="editorial-scroll" appRevealOnScroll>
+      <!-- Left Royal Seal & Kolam Crest Panel -->
+      <aside class="seal-pane" aria-hidden="true">
+        <div class="seal-ring">
+          <app-kolam-ornament [size]="178" [animated]="true" />
+        </div>
+        <div class="monogram-medallion">
+          <span class="monogram-letters">J &amp; M</span>
+          <span class="monogram-date">20 &middot; 01 &middot; 2027</span>
+        </div>
+        <p class="seal-caption tamil-text">சுப முகூர்த்த அழைப்பு</p>
+      </aside>
+
+      <!-- Right Editorial Parchment Panel -->
+      <div class="letter-pane">
+        <span class="corner corner--tr" aria-hidden="true"></span>
+        <span class="corner corner--br" aria-hidden="true"></span>
+
+        <p class="invite-tamil tamil-text">{{ config.invitation.tamilHeading }}</p>
+        <h2 class="invite-title" id="invitation-heading">{{ config.invitation.englishHeading }}</h2>
+
+        <div class="invite-divider" aria-hidden="true">
+          <span>&#10022;</span>
+        </div>
+
+        <p class="invite-greeting">{{ config.invitation.greeting }}</p>
+
+        @for (para of config.invitation.paragraphs; track $index) {
+          <p class="invite-body">{{ para }}</p>
+        }
+
+        <div class="signature-flourish" aria-hidden="true">
+          <app-kolam-ornament [size]="56" />
+          <span class="sig-line"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

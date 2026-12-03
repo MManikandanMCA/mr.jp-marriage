@@ -1,0 +1,86 @@
+<section class="countdown-band" id="countdown" aria-label="Wedding Countdown">
+  <div class="countdown-inner" appRevealOnScroll>
+    <!-- Mangala Isai Header Accent -->
+    <div class="isai-crest" aria-hidden="true">
+      <svg class="nadaswaram" viewBox="0 0 216 94">
+        <path d="M12 36L150 31L150 49L12 44Z" fill="#997430" />
+        <path d="M148 31C172 30 190 20 207 6V74C190 60 172 50 148 49Z" fill="#e8cb84" />
+        <ellipse cx="207" cy="40" rx="7" ry="34" fill="#681522" stroke="#e8cb84" stroke-width="1.5" />
+        <rect x="24" y="30" width="7" height="20" fill="#f5e6bf" />
+        <rect x="50" y="30" width="7" height="20" fill="#f5e6bf" />
+        <rect x="142" y="30" width="7" height="20" fill="#f5e6bf" />
+      </svg>
+
+      <div class="thavil-emblem">
+        <svg viewBox="0 0 200 110" class="thavil-svg">
+          <path d="M40 20Q100 4 160 20Q176 55 160 90Q100 106 40 90Q24 55 40 20Z" fill="#681522" stroke="#e8cb84" stroke-width="2" />
+          <path d="M52 15L64 96L76 15L88 96L100 15L112 96L124 15L136 96L148 15" stroke="#f5e6bf" stroke-width="1.8" fill="none" />
+          <ellipse cx="40" cy="55" rx="14" ry="36" fill="#fff8e9" stroke="#c9a45c" stroke-width="4" />
+          <ellipse cx="160" cy="55" rx="14" ry="36" fill="#fff8e9" stroke="#c9a45c" stroke-width="4" />
+        </svg>
+        <span class="isai-label">Mangala Isai</span>
+      </div>
+
+      <svg class="nadaswaram nadaswaram--flip" viewBox="0 0 216 94">
+        <path d="M12 36L150 31L150 49L12 44Z" fill="#997430" />
+        <path d="M148 31C172 30 190 20 207 6V74C190 60 172 50 148 49Z" fill="#e8cb84" />
+        <ellipse cx="207" cy="40" rx="7" ry="34" fill="#681522" stroke="#e8cb84" stroke-width="1.5" />
+        <rect x="24" y="30" width="7" height="20" fill="#f5e6bf" />
+        <rect x="50" y="30" width="7" height="20" fill="#f5e6bf" />
+        <rect x="142" y="30" width="7" height="20" fill="#f5e6bf" />
+      </svg>
+    </div>
+
+    <p class="countdown-tamil tamil-text">{{ config.countdown.tamilPreWeddingHeading }}</p>
+
+    @if (status === 'counting') {
+      <h2 class="countdown-heading">{{ config.countdown.preWeddingHeading }}</h2>
+      <p class="countdown-sub">
+        {{ config.couple.weddingDateDisplay }} &middot; 9:00 AM IST
+      </p>
+
+      <div class="countdown-grid" role="timer" aria-live="off">
+        <div class="dial-card">
+          <div class="dial-ring" aria-hidden="true"></div>
+          <span class="time-value">{{ time.days }}</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="dial-card">
+          <div class="dial-ring" aria-hidden="true"></div>
+          <span class="time-value">{{ time.hours }}</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="dial-card">
+          <div class="dial-ring" aria-hidden="true"></div>
+          <span class="time-value">{{ time.minutes }}</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <div class="dial-card dial-card--seconds">
+          <div class="dial-ring dial-ring--fast" aria-hidden="true"></div>
+          <span
+            class="time-value"
+            [class.time-value--tick-a]="tickParity"
+            [class.time-value--tick-b]="!tickParity"
+          >
+            {{ time.seconds }}
+          </span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+    } @else {
+      <div class="celebration-banner" role="status" aria-live="polite">
+        <span class="celebration-star" aria-hidden="true">&#10022;</span>
+        <h2 class="countdown-heading">
+          {{
+            status === 'live'
+              ? config.countdown.liveCeremonyMessage
+              : config.countdown.postWeddingMessage
+          }}
+        </h2>
+        <p class="celebration-couple">
+          {{ config.couple.groom }} {{ config.couple.ampersand }} {{ config.couple.bride }}
+        </p>
+      </div>
+    }
+  </div>
+</section>

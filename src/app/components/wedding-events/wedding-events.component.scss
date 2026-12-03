@@ -1,0 +1,222 @@
+@use '../../../styles/tokens' as *;
+
+.events-section {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(201, 164, 92, 0.16), transparent 60%),
+    $ivory-warm;
+}
+
+.events-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 42px);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.event-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(34px, 5vw, 48px) clamp(22px, 4vw, 34px) clamp(30px, 4vw, 38px);
+  border-radius: 32px;
+  border: 2px solid rgba(232, 203, 132, 0.8);
+  outline: 1px solid rgba(201, 164, 92, 0.45);
+  outline-offset: -10px;
+  color: $ivory;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+  transition: transform 0.45s $transition-luxury, box-shadow 0.45s $transition-luxury;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 300deg,
+      rgba(232, 203, 132, 0.25) 330deg,
+      transparent 360deg
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    animation: rotateMandala 10s linear infinite;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 32px 68px rgba(47, 18, 22, 0.36);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &--maroon {
+    background:
+      radial-gradient(circle at 50% 18%, rgba(160, 40, 58, 0.5), transparent 60%),
+      linear-gradient(175deg, $maroon 0%, $maroon-deep 100%);
+  }
+
+  &--green {
+    background:
+      radial-gradient(circle at 50% 18%, rgba(58, 120, 84, 0.48), transparent 60%),
+      linear-gradient(175deg, $temple-green 0%, $temple-green-deep 100%);
+  }
+}
+
+.event-illustration {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 12px;
+  animation: gentleFloat 5s ease-in-out infinite;
+
+  .crest-svg {
+    width: 156px;
+    height: auto;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+  }
+}
+
+.event-tamil {
+  position: relative;
+  z-index: 2;
+  font-size: 1.08rem;
+  color: $gold-pale;
+  margin-bottom: 4px;
+}
+
+.event-title {
+  position: relative;
+  z-index: 2;
+  font-family: $font-display;
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+  color: $gold-bright;
+  letter-spacing: 0.06em;
+}
+
+.event-subtitle {
+  position: relative;
+  z-index: 2;
+  margin-top: 4px;
+  font-family: $font-accent;
+  font-style: italic;
+  font-size: 1.08rem;
+  color: rgba(255, 248, 233, 0.88);
+}
+
+.event-meta {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 22px 0 26px;
+  padding: 18px 16px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(232, 203, 132, 0.32);
+  text-align: left;
+}
+
+.meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.meta-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(201, 164, 92, 0.2);
+  color: $gold-bright;
+  margin-top: 2px;
+}
+
+.meta-primary {
+  font-family: $font-display;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: $ivory;
+}
+
+.meta-secondary {
+  font-size: 0.96rem;
+  color: $gold-pale;
+}
+
+.meta-venue {
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: $ivory;
+}
+
+.event-actions {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.calendar-wrapper {
+  position: relative;
+}
+
+.calendar-dropdown {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 224px;
+  padding: 6px;
+  border-radius: 14px;
+  background: $ivory;
+  border: 1px solid $gold;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  button,
+  a {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: $maroon-deep;
+    font-family: $font-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(201, 164, 92, 0.22);
+    }
+  }
+}
+
+@media (max-width: 780px) {
+  .events-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+}

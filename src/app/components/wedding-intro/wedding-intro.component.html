@@ -1,0 +1,109 @@
+<section
+  class="intro-overlay"
+  [class.is-ajar]="doorsAjar"
+  [class.is-opening]="doorsOpening"
+  [class.is-exiting]="exiting"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Wedding Invitation Opening Ceremony"
+>
+  <!-- Ambient radial glow behind the temple doors -->
+  <div class="sanctum-glow" aria-hidden="true"></div>
+
+  <!-- Rotating Sacred Gold Mandala Halo -->
+  <div class="intro-mandala" aria-hidden="true">
+    <svg viewBox="0 0 320 320">
+      <circle cx="160" cy="160" r="146" fill="none" stroke="rgba(232,203,132,0.32)" stroke-width="1.5" stroke-dasharray="6 8" />
+      <circle cx="160" cy="160" r="122" fill="none" stroke="rgba(201,164,92,0.45)" stroke-width="1" />
+      <g stroke="rgba(232,203,132,0.28)" stroke-width="1.2" fill="none">
+        @for (deg of [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]; track deg) {
+          <path d="M160 18 Q174 52 160 88 Q146 52 160 18 Z" [attr.transform]="'rotate(' + deg + ' 160 160)'" />
+        }
+      </g>
+    </svg>
+  </div>
+
+  <!-- Golden dust particles -->
+  <div class="gold-particles" aria-hidden="true">
+    @for (pt of particles; track $index) {
+      <span
+        class="gold-dot"
+        [style.left]="pt.left"
+        [style.top]="pt.top"
+        [style.animation-delay]="pt.delay"
+        [style.width.px]="pt.size"
+        [style.height.px]="pt.size"
+      ></span>
+    }
+  </div>
+
+  <!-- Floating jasmine flowers & gold petals -->
+  <app-floating-petals variant="intro" />
+
+  <!-- Skip Intro -->
+  <button
+    type="button"
+    class="skip-btn"
+    (click)="skipIntro()"
+    aria-label="Skip opening animation"
+  >
+    {{ config.intro.skipButtonLabel }} &rarr;
+  </button>
+
+  <!-- Traditional Golden Temple Doors parting from the centre -->
+  <div class="temple-doors" aria-hidden="true">
+    <div class="door door--left">
+      <div class="door-frame">
+        <div class="door-panel">
+          <div class="door-arch"></div>
+          <div class="door-medallion">
+            <app-kolam-ornament [size]="108" />
+          </div>
+          <span class="door-ring"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="door door--right">
+      <div class="door-frame">
+        <div class="door-panel">
+          <div class="door-arch"></div>
+          <div class="door-medallion">
+            <app-kolam-ornament [size]="108" />
+          </div>
+          <span class="door-ring"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Central Sacred Welcome Reveal -->
+  <div class="intro-content">
+    <div class="crest-badge" aria-hidden="true">
+      <app-kolam-ornament [size]="68" [animated]="true" />
+    </div>
+
+    <p class="tamil-welcome tamil-text">{{ config.intro.tamilWelcome }}</p>
+    <p class="english-subtitle">{{ config.intro.englishSubtitle }}</p>
+
+    <h2 class="couple-monogram">
+      <span class="gold-shimmer-text">{{ config.couple.groom }}</span>
+      <span class="amp">{{ config.couple.ampersand }}</span>
+      <span class="gold-shimmer-text">{{ config.couple.bride }}</span>
+    </h2>
+
+    <p class="intro-date">
+      {{ config.couple.weddingDateDisplay }} &middot; {{ config.couple.weddingDayDisplay }}
+    </p>
+
+    <button
+      type="button"
+      class="royal-btn open-btn"
+      (click)="openInvitation()"
+    >
+      <span class="open-btn__spark" aria-hidden="true">&#10022;</span>
+      <span>{{ config.intro.openButtonLabel }}</span>
+      <span class="open-btn__spark" aria-hidden="true">&#10022;</span>
+    </button>
+  </div>
+</section>

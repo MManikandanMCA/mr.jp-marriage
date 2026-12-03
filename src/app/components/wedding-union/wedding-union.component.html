@@ -1,0 +1,117 @@
+<section class="union-section" id="union" aria-labelledby="union-heading">
+  <div class="section-shell">
+    <div class="section-header" appRevealOnScroll>
+      <p class="section-tamil tamil-text">{{ union.tamilHeading }}</p>
+      <h2 class="section-title" id="union-heading">{{ union.heading }}</h2>
+      <div class="section-ornament" aria-hidden="true"><span>&#10022;</span></div>
+      <p class="union-subtitle">{{ union.subtitle }}</p>
+    </div>
+
+    <!-- Scroll-Driven Two Hands Joining Stage -->
+    <div class="union-stage" #unionStage [class.is-joined]="isJoined">
+      <!-- Rotating Sacred Mandala Behind the Hands -->
+      <div class="union-mandala" aria-hidden="true">
+        <app-kolam-ornament [size]="380" />
+      </div>
+
+      <!-- Golden Burst Ring when Hands Meet -->
+      <div class="union-glow-ring" [style.opacity]="joinProgress" aria-hidden="true"></div>
+
+      <!-- Photo Container where Left & Right Hand Halves Glide Together -->
+      <div class="hands-frame">
+        <div
+          class="hand-half hand-half--left"
+          [style.transform]="'translate3d(' + leftOffsetPx + 'px, 0, 0)'"
+          [style.opacity]="splitOpacity"
+          aria-hidden="true"
+        >
+          <img [src]="union.imageUrl" alt="" />
+        </div>
+
+        <div
+          class="hand-half hand-half--right"
+          [style.transform]="'translate3d(' + rightOffsetPx + 'px, 0, 0)'"
+          [style.opacity]="splitOpacity"
+          aria-hidden="true"
+        >
+          <img [src]="union.imageUrl" alt="" />
+        </div>
+
+        <!-- Unified Crisp Full Photograph Revealed at Lock -->
+        <img
+          class="hands-unified"
+          [src]="union.imageUrl"
+          [alt]="union.imageAlt"
+          [style.opacity]="fullOpacity"
+        />
+
+        <!-- Couple Name Labels Sliding With Each Hand -->
+        <span
+          class="hand-name hand-name--groom"
+          [style.opacity]="isJoined ? 0.95 : 0.72"
+        >
+          {{ config.couple.groom }}
+        </span>
+        <span
+          class="hand-name hand-name--bride"
+          [style.opacity]="isJoined ? 0.95 : 0.72"
+        >
+          {{ config.couple.bride }}
+        </span>
+
+        <!-- Central Sacred Knot Sparkle at Join Point -->
+        <div class="center-spark" [class.is-active]="isJoined" aria-hidden="true">
+          <span>&#10022;</span>
+        </div>
+      </div>
+
+      <!-- Joined Blessing Ribbon -->
+      <div class="joined-banner" [class.is-visible]="isJoined">
+        <span class="joined-tamil tamil-text">{{ union.joinedBadgeTamil }}</span>
+        <span class="joined-dot" aria-hidden="true">&bull;</span>
+        <span class="joined-en">{{ union.joinedBadgeEnglish }}</span>
+      </div>
+    </div>
+
+    <!-- Extra Marriage UI Showcase: Sacred Wedding Rituals -->
+    <div class="rituals-grid">
+      @for (ritual of rituals; track ritual.id; let idx = $index) {
+        <article
+          class="ritual-card"
+          [class.reveal-delay-1]="idx === 1"
+          [class.reveal-delay-2]="idx === 2"
+          appRevealOnScroll
+        >
+          <div class="ritual-icon" aria-hidden="true">
+            @switch (ritual.icon) {
+              @case ('kappu') {
+                <svg viewBox="0 0 64 64" width="44" height="44">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#c9a45c" stroke-width="2" stroke-dasharray="4 4" />
+                  <path d="M32 14 C38 24 38 34 32 42 C26 34 26 24 32 14 Z" fill="#e8cb84" />
+                  <path d="M22 44 Q32 36 42 44" fill="none" stroke="#fff8e9" stroke-width="2.4" stroke-linecap="round" />
+                </svg>
+              }
+              @case ('thaali') {
+                <svg viewBox="0 0 64 64" width="44" height="44">
+                  <path d="M12 20 Q32 48 52 20" fill="none" stroke="#e8cb84" stroke-width="3" stroke-linecap="round" />
+                  <path d="M27 37 L32 48 L37 37 Z" fill="#c9a45c" stroke="#fff8e9" stroke-width="1.2" />
+                  <circle cx="32" cy="35" r="4" fill="#fff8e9" />
+                </svg>
+              }
+              @case ('saptapadi') {
+                <svg viewBox="0 0 64 64" width="44" height="44">
+                  <path d="M32 12 Q42 26 32 38 Q22 26 32 12 Z" fill="#f26b0f" />
+                  <path d="M32 20 Q37 28 32 36 Q27 28 32 20 Z" fill="#ffe07d" />
+                  <path d="M18 44 H46 L42 52 H22 Z" fill="#c9a45c" />
+                </svg>
+              }
+            }
+          </div>
+          <p class="ritual-tamil tamil-text">{{ ritual.tamilTitle }}</p>
+          <h3 class="ritual-title">{{ ritual.title }}</h3>
+          <p class="ritual-desc">{{ ritual.description }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

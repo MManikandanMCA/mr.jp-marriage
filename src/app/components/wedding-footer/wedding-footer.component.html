@@ -1,0 +1,55 @@
+<footer class="wedding-footer">
+  <div class="footer-shell" appRevealOnScroll>
+    <!-- Golden Floral Crest -->
+    <svg class="floral-crest" viewBox="0 0 240 56" aria-hidden="true">
+      <path d="M12 28 H94 M146 28 H228" stroke="#c9a45c" stroke-width="1.5" />
+      <path d="M120 8 C128 20 128 36 120 48 C112 36 112 20 120 8 Z" fill="#c9a45c" />
+      <path d="M120 28 C104 24 98 14 102 8 C112 12 116 20 120 28 Z" fill="#e8cb84" />
+      <path d="M120 28 C136 24 142 14 138 8 C128 12 124 20 120 28 Z" fill="#e8cb84" />
+      <circle cx="88" cy="28" r="4" fill="#681522" stroke="#c9a45c" stroke-width="1.2" />
+      <circle cx="152" cy="28" r="4" fill="#681522" stroke="#c9a45c" stroke-width="1.2" />
+    </svg>
+
+    <p class="footer-tamil tamil-text">{{ config.footer.tamilBlessing }}</p>
+    <p class="footer-translit">{{ config.footer.transliterationBlessing }}</p>
+    <p class="footer-closing">{{ config.footer.closingMessage }}</p>
+    <p class="footer-secondary">{{ config.footer.secondaryMessage }}</p>
+
+    <div class="footer-actions">
+      <button type="button" class="royal-btn" (click)="shareRequested.emit()">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" />
+        </svg>
+        <span>Share Invitation</span>
+      </button>
+
+      <button type="button" class="royal-btn footer-top-btn" (click)="scrollToTop()">
+        <span>Back to Top</span>
+        <span aria-hidden="true">&uarr;</span>
+      </button>
+    </div>
+
+    <div class="footer-kolam" aria-hidden="true">
+      <app-kolam-ornament [size]="150" [animated]="true" />
+    </div>
+
+    <p class="footer-monogram">
+      {{ config.couple.groom }} {{ config.couple.ampersand }} {{ config.couple.bride }} &middot;
+      {{ config.couple.weddingDateDisplay }}
+    </p>
+
+    <div class="footer-copyright">
+      <p>
+        &copy; 2027 &middot; Designed by <strong>{{ config.footer.copyrightOwner }}</strong>
+      </p>
+      <p class="copyright-links">
+        <a [href]="'mailto:' + config.footer.copyrightEmail">{{ config.footer.copyrightEmail }}</a>
+        <span aria-hidden="true">|</span>
+        <a [href]="'tel:' + config.footer.copyrightPhone">{{ config.footer.copyrightPhone }}</a>
+      </p>
+    </div>
+  </div>
+</footer>

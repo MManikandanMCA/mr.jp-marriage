@@ -1,0 +1,313 @@
+@use '../../../styles/tokens' as *;
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(135, 32, 48, 0.9) 0%, $maroon-deep 70%, #240308 100%);
+  color: $ivory;
+  perspective: 1800px;
+  transition: opacity 0.65s $transition-luxury, visibility 0.65s ease;
+
+  &.is-exiting {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.sanctum-glow {
+  position: absolute;
+  width: min(92vw, 760px);
+  height: min(92vw, 760px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 212, 0.58) 0%,
+    rgba(232, 203, 132, 0.34) 36%,
+    rgba(104, 21, 34, 0) 72%
+  );
+  opacity: 0.3;
+  transform: scale(0.68);
+  transition: opacity 1.5s $transition-luxury, transform 1.6s $transition-luxury;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.is-ajar .sanctum-glow {
+  opacity: 0.78;
+  transform: scale(1.04);
+}
+
+.is-opening .sanctum-glow {
+  opacity: 1;
+  transform: scale(1.9);
+}
+
+.intro-mandala {
+  position: absolute;
+  width: min(94vw, 620px);
+  height: min(94vw, 620px);
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.45;
+  animation: rotateMandala 44s linear infinite;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.gold-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gold-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e9 0%, $gold-bright 60%, transparent 100%);
+  box-shadow: 0 0 12px rgba(232, 203, 132, 0.8);
+  opacity: 0;
+  animation: particleRise 6.2s ease-in-out infinite;
+}
+
+.skip-btn {
+  position: absolute;
+  top: clamp(16px, 3vw, 28px);
+  right: clamp(16px, 3vw, 28px);
+  z-index: 25;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 203, 132, 0.55);
+  background: rgba(70, 11, 20, 0.72);
+  backdrop-filter: blur(8px);
+  color: $gold-pale;
+  font-family: $font-display;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    background: rgba(201, 164, 92, 0.25);
+    border-color: $gold-bright;
+    transform: translateY(-1px);
+  }
+}
+
+.temple-doors {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.door {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1.45s $transition-luxury;
+  will-change: transform;
+
+  &--left {
+    transform-origin: left center;
+    border-right: 3px solid rgba(232, 203, 132, 0.85);
+    box-shadow: 6px 0 36px rgba(232, 203, 132, 0.28);
+  }
+
+  &--right {
+    transform-origin: right center;
+    border-left: 3px solid rgba(232, 203, 132, 0.85);
+    box-shadow: -6px 0 36px rgba(232, 203, 132, 0.28);
+  }
+}
+
+.is-ajar .door--left {
+  transform: translateX(-20%) rotateY(22deg);
+}
+
+.is-ajar .door--right {
+  transform: translateX(20%) rotateY(-22deg);
+}
+
+.is-opening .door--left {
+  transform: translateX(-105%) rotateY(72deg);
+}
+
+.is-opening .door--right {
+  transform: translateX(105%) rotateY(-72deg);
+}
+
+.door-frame {
+  height: 100%;
+  padding: clamp(14px, 3vw, 32px);
+  background:
+    linear-gradient(145deg, #5c101c 0%, #3a0710 48%, #631320 100%);
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.62);
+}
+
+.door-panel {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(201, 164, 92, 0.72);
+  outline: 1px solid rgba(232, 203, 132, 0.3);
+  outline-offset: -12px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(201, 164, 92, 0.05) 0 2px,
+      transparent 2px 34px
+    ),
+    radial-gradient(circle at 50% 50%, rgba(201, 164, 92, 0.16), transparent 65%);
+}
+
+.door-arch {
+  position: absolute;
+  inset: 24px;
+  border-radius: 120px 120px 12px 12px;
+  border: 1px dashed rgba(232, 203, 132, 0.28);
+  pointer-events: none;
+}
+
+.door-medallion {
+  color: rgba(232, 203, 132, 0.5);
+  padding: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(201, 164, 92, 0.45);
+  background: rgba(70, 11, 20, 0.45);
+}
+
+.door-ring {
+  position: absolute;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid $gold-bright;
+  box-shadow: 0 0 18px rgba(232, 203, 132, 0.65);
+  transform: translateY(-50%);
+
+  .door--left & {
+    right: clamp(14px, 3vw, 28px);
+  }
+
+  .door--right & {
+    left: clamp(14px, 3vw, 28px);
+  }
+}
+
+.intro-content {
+  position: relative;
+  z-index: 15;
+  max-width: 620px;
+  padding: clamp(28px, 5vw, 48px) clamp(20px, 5vw, 42px);
+  margin: 0 16px;
+  text-align: center;
+  border-radius: 160px 160px 28px 28px;
+  background: radial-gradient(
+    circle at 50% 32%,
+    rgba(82, 14, 24, 0.9) 0%,
+    rgba(48, 6, 13, 0.95) 100%
+  );
+  border: 2px solid rgba(232, 203, 132, 0.65);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(201, 164, 92, 0.16);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(22px) scale(0.95);
+  transition: opacity 0.9s $transition-luxury 0.2s, transform 0.9s $transition-luxury 0.2s;
+}
+
+.is-ajar .intro-content {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.is-opening .intro-content {
+  opacity: 0;
+  transform: scale(1.08);
+  transition-delay: 0s;
+}
+
+.crest-badge {
+  color: $gold-bright;
+  margin-bottom: 10px;
+}
+
+.tamil-welcome {
+  font-size: clamp(1.45rem, 4.4vw, 2.35rem);
+  font-weight: 700;
+  color: $gold-pale;
+  text-shadow: 0 2px 20px rgba(232, 203, 132, 0.45);
+  margin-bottom: 6px;
+}
+
+.english-subtitle {
+  font-family: $font-display;
+  font-size: clamp(0.72rem, 1.8vw, 0.88rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: $rose-gold;
+  margin-bottom: 18px;
+}
+
+.couple-monogram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: $font-display;
+  font-size: clamp(1.75rem, 5.2vw, 2.8rem);
+  letter-spacing: 0.06em;
+
+  .amp {
+    font-family: $font-accent;
+    font-style: italic;
+    font-size: 0.78em;
+    color: $gold-bright;
+  }
+}
+
+.intro-date {
+  margin: 14px 0 26px;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: $gold-pale;
+}
+
+.open-btn {
+  padding: 15px 32px;
+  font-size: 0.92rem;
+  animation: pulseBeacon 2.4s infinite;
+
+  &__spark {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro-content {
+    border-radius: 90px 90px 24px 24px;
+  }
+  .is-ajar .door--left {
+    transform: translateX(-36%) rotateY(15deg);
+  }
+  .is-ajar .door--right {
+    transform: translateX(36%) rotateY(-15deg);
+  }
+  .door-medallion,
+  .door-arch {
+    display: none;
+  }
+}

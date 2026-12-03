@@ -1,0 +1,40 @@
+@if (showIntro) {
+  <app-wedding-intro
+    (completed)="onIntroCompleted(true)"
+    (skipped)="onIntroCompleted(false)"
+  />
+}
+
+<app-wedding-nav (shareRequested)="onShareInvitation()" />
+
+<main class="invitation-page" [class.is-locked]="showIntro" [attr.aria-hidden]="showIntro ? 'true' : null">
+  <app-wedding-hero [revealed]="heroRevealed" />
+
+  <app-zari-divider />
+
+  <app-wedding-union />
+
+  <app-zari-divider />
+
+  <app-wedding-countdown />
+
+  <app-zari-divider />
+
+  <app-wedding-invitation />
+
+  <app-zari-divider />
+
+  <app-wedding-events />
+
+  <app-zari-divider />
+
+  <app-wedding-footer (shareRequested)="onShareInvitation()" />
+</main>
+
+<app-background-music />
+
+@if (toastMessage) {
+  <div class="share-toast" role="status" aria-live="polite">
+    {{ toastMessage }}
+  </div>
+}

@@ -1,0 +1,30 @@
+@use '../styles/tokens' as *;
+
+.invitation-page {
+  min-height: 100vh;
+  overflow-x: clip;
+
+  &.is-locked {
+    max-height: 100vh;
+    overflow: hidden;
+  }
+}
+
+.share-toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: $maroon-deep;
+  color: $gold-pale;
+  border: 1px solid $gold;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+  font-family: $font-display;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  max-width: calc(100vw - 32px);
+}

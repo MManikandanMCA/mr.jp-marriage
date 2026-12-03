@@ -1,0 +1,148 @@
+<section class="events-section" id="events" aria-labelledby="events-heading">
+  <div class="section-shell">
+    <div class="section-header" appRevealOnScroll>
+      <p class="section-tamil tamil-text">மங்கல நிகழ்ச்சிகள்</p>
+      <h2 class="section-title" id="events-heading">Wedding Celebrations</h2>
+      <div class="section-ornament" aria-hidden="true"><span>&#10022;</span></div>
+    </div>
+
+    <div class="events-grid">
+      @for (ev of events; track ev.id; let idx = $index) {
+        <article
+          class="event-card"
+          [class.event-card--maroon]="ev.themeVariant === 'maroon'"
+          [class.event-card--green]="ev.themeVariant === 'green'"
+          [class.reveal-delay-1]="idx === 1"
+          appRevealOnScroll
+        >
+          <!-- Event Crest Illustration -->
+          <div class="event-illustration" aria-hidden="true">
+            @if (ev.id === 'thirumanam') {
+              <!-- Temple Gopuram & Sacred Kalasam Ceremony Icon -->
+              <svg viewBox="0 0 180 120" class="crest-svg">
+                <path d="M22 108 H158" stroke="#e8cb84" stroke-width="2" />
+                <rect x="44" y="84" width="92" height="22" fill="rgba(232,203,132,0.16)" stroke="#e8cb84" stroke-width="1.4" />
+                <rect x="56" y="62" width="68" height="22" fill="rgba(232,203,132,0.18)" stroke="#e8cb84" stroke-width="1.4" />
+                <rect x="68" y="42" width="44" height="20" fill="rgba(232,203,132,0.22)" stroke="#e8cb84" stroke-width="1.4" />
+                <path d="M66 42 Q90 14 114 42 Z" fill="#c9a45c" />
+                <circle cx="90" cy="18" r="4" fill="#fff8e9" />
+                <!-- Sacred Kalasam emblem -->
+                <path d="M77 104 Q90 76 103 104 Z" fill="#c9a45c" />
+                <circle cx="90" cy="84" r="7" fill="#fff8e9" />
+              </svg>
+            } @else {
+              <!-- Traditional Floral & Lotus Reception Crest -->
+              <svg viewBox="0 0 180 120" class="crest-svg">
+                <path d="M22 106 Q90 88 158 106" fill="none" stroke="#e8cb84" stroke-width="1.8" />
+                <!-- Stylized blooming lotus + floral garland -->
+                <path d="M90 22 C104 42 104 66 90 82 C76 66 76 42 90 22 Z" fill="#f5e6bf" />
+                <path d="M90 82 C68 72 56 50 64 34 C76 42 84 62 90 82 Z" fill="#e8cb84" />
+                <path d="M90 82 C112 72 124 50 116 34 C104 42 96 62 90 82 Z" fill="#e8cb84" />
+                <path d="M90 82 C54 80 40 62 46 48 C62 54 74 68 90 82 Z" fill="#b98272" />
+                <path d="M90 82 C126 80 140 62 134 48 C118 54 106 68 90 82 Z" fill="#b98272" />
+                <circle cx="52" cy="96" r="4" fill="#f5e6bf" />
+                <circle cx="70" cy="92" r="4" fill="#e8cb84" />
+                <circle cx="110" cy="92" r="4" fill="#e8cb84" />
+                <circle cx="128" cy="96" r="4" fill="#f5e6bf" />
+              </svg>
+            }
+          </div>
+
+          <p class="event-tamil tamil-text">{{ ev.tamilTitle }}</p>
+          <h3 class="event-title">{{ ev.title }}</h3>
+          <p class="event-subtitle">{{ ev.subtitle }}</p>
+
+          <div class="event-meta">
+            <div class="meta-row">
+              <span class="meta-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="4" width="18" height="18" rx="3" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+              </span>
+              <div>
+                <p class="meta-primary">{{ ev.dateDisplay }}</p>
+                <p class="meta-secondary">{{ ev.dayDisplay }}</p>
+              </div>
+            </div>
+
+            <div class="meta-row">
+              <span class="meta-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </span>
+              <div>
+                <p class="meta-primary">{{ ev.timeDisplay }}</p>
+              </div>
+            </div>
+
+            <div class="meta-row">
+              <span class="meta-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z" />
+                  <circle cx="12" cy="11" r="2.2" />
+                </svg>
+              </span>
+              <div>
+                @for (line of ev.venueLines; track $index) {
+                  <p class="meta-venue">{{ line }}</p>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="event-actions">
+            <a
+              class="royal-btn"
+              [href]="ev.googleMapsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="'View ' + ev.title + ' location on Google Maps'"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2" />
+              </svg>
+              <span>View Location</span>
+            </a>
+
+            <div class="calendar-wrapper">
+              <button
+                type="button"
+                class="royal-btn royal-btn--outline"
+                (click)="toggleCalendarMenu(ev.id)"
+                [attr.aria-expanded]="calendarMenuOpenId === ev.id"
+                [attr.aria-label]="'Add ' + ev.title + ' to Calendar'"
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="3" />
+                  <path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4" />
+                </svg>
+                <span>Add to Calendar</span>
+              </button>
+
+              @if (calendarMenuOpenId === ev.id) {
+                <div class="calendar-dropdown" role="menu">
+                  <button type="button" role="menuitem" (click)="downloadIcs(ev)">
+                    Download Calendar (.ics)
+                  </button>
+                  <a
+                    role="menuitem"
+                    [href]="getGoogleCalendarUrl(ev)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    (click)="calendarMenuOpenId = null"
+                  >
+                    Open in Google Calendar
+                  </a>
+                </div>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

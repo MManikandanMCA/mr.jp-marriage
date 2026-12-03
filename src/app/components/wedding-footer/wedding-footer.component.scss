@@ -1,0 +1,115 @@
+@use '../../../styles/tokens' as *;
+
+.wedding-footer {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(201, 164, 92, 0.16), transparent 60%),
+    $ivory-warm;
+  color: $maroon;
+  border-top: 6px double $maroon;
+  text-align: center;
+  padding: clamp(48px, 6vw, 76px) 20px clamp(72px, 8vw, 92px);
+}
+
+.footer-shell {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.floral-crest {
+  display: block;
+  width: min(220px, 65%);
+  height: auto;
+  margin: 0 auto 18px;
+}
+
+.footer-tamil {
+  font-size: clamp(1.35rem, 3.8vw, 2.1rem);
+  font-weight: 700;
+  color: $maroon;
+  margin-bottom: 6px;
+}
+
+.footer-translit {
+  font-family: $font-display;
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: $temple-green;
+  margin-bottom: 14px;
+}
+
+.footer-closing {
+  font-size: clamp(1.08rem, 2.3vw, 1.25rem);
+  font-weight: 600;
+  color: $ink-dark;
+}
+
+.footer-secondary {
+  margin-top: 4px;
+  font-size: 1rem;
+  color: $ink-muted;
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 26px 0 30px;
+}
+
+.footer-top-btn {
+  background: $maroon;
+  color: $gold-pale;
+  border-color: $gold;
+
+  &:hover {
+    background: $maroon-deep;
+    color: $ivory;
+  }
+}
+
+.footer-kolam {
+  color: $maroon;
+  margin-bottom: 18px;
+}
+
+.footer-monogram {
+  font-family: $font-display;
+  font-size: 0.84rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $gold-bronze;
+}
+
+.footer-copyright {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(201, 164, 92, 0.45);
+  font-size: 0.92rem;
+  color: $ink-muted;
+
+  strong {
+    color: $maroon;
+  }
+
+  .copyright-links {
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    a {
+      color: $temple-green;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        color: $maroon;
+      }
+    }
+  }
+}

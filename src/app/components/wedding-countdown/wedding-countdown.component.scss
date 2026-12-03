@@ -1,0 +1,195 @@
+@use '../../../styles/tokens' as *;
+
+.countdown-band {
+  position: relative;
+  padding: clamp(50px, 6.5vw, 84px) 20px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(201, 164, 92, 0.18), transparent 65%),
+    linear-gradient(180deg, #34060d 0%, $maroon 50%, #34060d 100%);
+  color: $ivory;
+  text-align: center;
+}
+
+.countdown-inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.isai-crest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 24px);
+  margin-bottom: 16px;
+
+  .nadaswaram {
+    width: clamp(64px, 14vw, 126px);
+    height: auto;
+    opacity: 0.92;
+    animation: gentleFloat 4.8s ease-in-out infinite;
+
+    &--flip {
+      transform: scaleX(-1);
+      animation: none;
+    }
+  }
+}
+
+.thavil-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  .thavil-svg {
+    width: clamp(72px, 12vw, 106px);
+    height: auto;
+    animation: gentleFloat 4.2s ease-in-out infinite;
+  }
+
+  .isai-label {
+    font-family: $font-display;
+    font-size: 0.76rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: $gold-bright;
+    white-space: nowrap;
+  }
+}
+
+.countdown-tamil {
+  font-size: clamp(1.08rem, 2.5vw, 1.38rem);
+  color: $gold-pale;
+  margin-bottom: 6px;
+}
+
+.countdown-heading {
+  font-family: $font-display;
+  font-size: clamp(1.5rem, 3.6vw, 2.3rem);
+  letter-spacing: 0.06em;
+  color: $ivory;
+}
+
+.countdown-sub {
+  margin-top: 6px;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $gold;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2.8vw, 26px);
+  max-width: 780px;
+  margin: 34px auto 0;
+}
+
+.dial-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(22px, 3.2vw, 32px) 10px;
+  border-radius: 26px;
+  background: radial-gradient(circle at 50% 35%, #5c101c 0%, #3a0710 100%);
+  border: 2px solid rgba(232, 203, 132, 0.72);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.38),
+    inset 0 0 28px rgba(201, 164, 92, 0.14);
+  overflow: hidden;
+  transition: transform 0.35s $transition-luxury, box-shadow 0.35s $transition-luxury, border-color 0.35s ease;
+
+  &:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: $gold-bright;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45), 0 0 24px rgba(232, 203, 132, 0.25);
+  }
+}
+
+.dial-ring {
+  position: absolute;
+  inset: 8px;
+  border-radius: 20px;
+  border: 1px dashed rgba(232, 203, 132, 0.35);
+  pointer-events: none;
+
+  &--fast {
+    border-color: rgba(232, 203, 132, 0.58);
+  }
+}
+
+.time-value {
+  position: relative;
+  z-index: 2;
+  font-family: $font-display;
+  font-size: clamp(1.9rem, 4.8vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.08;
+  color: $gold-pale;
+  text-shadow: 0 4px 18px rgba(232, 203, 132, 0.35);
+  font-variant-numeric: tabular-nums;
+
+  &--tick-a {
+    animation: digitTickA 0.36s $transition-luxury;
+  }
+
+  &--tick-b {
+    animation: digitTickB 0.36s $transition-luxury;
+  }
+}
+
+@keyframes digitTickA {
+  0% { transform: translateY(-6px) scale(0.95); opacity: 0.6; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes digitTickB {
+  0% { transform: translateY(-6px) scale(0.95); opacity: 0.6; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.time-label {
+  position: relative;
+  z-index: 2;
+  margin-top: 8px;
+  font-family: $font-display;
+  font-size: clamp(0.68rem, 1.5vw, 0.82rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $gold;
+}
+
+.celebration-banner {
+  margin: 24px auto 0;
+  padding: 28px 24px;
+  max-width: 640px;
+  border-radius: 24px;
+  border: 2px solid $gold;
+  background: rgba(36, 76, 54, 0.65);
+
+  .celebration-star {
+    display: block;
+    font-size: 1.5rem;
+    color: $gold-bright;
+    margin-bottom: 8px;
+  }
+
+  .celebration-couple {
+    margin-top: 10px;
+    font-family: $font-accent;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: $gold-pale;
+  }
+}
+
+@media (max-width: 540px) {
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 340px;
+  }
+}

@@ -1,0 +1,208 @@
+<header class="hero" [class.is-revealed]="revealed" id="top">
+  <!-- Temple Gopuram & Mandapam ambient backdrop with slow zoom + scroll parallax -->
+  <div
+    class="hero-backdrop"
+    [style.transform]="'translate3d(0, ' + parallaxY + 'px, 0)'"
+    aria-hidden="true"
+  >
+    <img
+      class="temple-bg-photo"
+      [src]="config.couple.heroBackgroundImage"
+      alt=""
+    />
+    <div class="temple-scrim"></div>
+    <div class="mandapam-pillars"></div>
+    <div class="mandapam-glow"></div>
+
+    <!-- Dual Rotating Sacred Mandalas -->
+    <div class="hero-mandala-ring hero-mandala-ring--outer">
+      <app-kolam-ornament [size]="600" />
+    </div>
+    <div class="hero-mandala-ring hero-mandala-ring--inner">
+      <svg viewBox="0 0 360 360">
+        <circle cx="180" cy="180" r="168" fill="none" stroke="rgba(232,203,132,0.22)" stroke-width="1.4" stroke-dasharray="8 10" />
+        <circle cx="180" cy="180" r="136" fill="none" stroke="rgba(201,164,92,0.18)" stroke-width="1" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Floating jasmine blossoms & rose/gold petals -->
+  <app-floating-petals variant="hero" />
+
+  <!-- Carved mandapam cornice & swaying mango-leaf thoranam -->
+  <div class="mandapam-roof" aria-hidden="true"></div>
+
+  <svg
+    class="thoranam-svg"
+    viewBox="0 0 820 72"
+    preserveAspectRatio="xMidYMin slice"
+    aria-hidden="true"
+  >
+    <path d="M0 10H820" stroke="#c9a45c" stroke-width="5" />
+    <path d="M0 15H820" stroke="#997430" stroke-width="1.5" opacity="0.7" />
+    @for (leaf of thoranamLeaves; track $index) {
+      <g
+        class="mango-leaf"
+        [style.animation-delay]="leaf.delay"
+        [attr.transform]="'translate(' + leaf.x + ' 13)'"
+      >
+        <path
+          d="M0 0 C12 10 12 38 0 48 C-10 38 -10 10 0 0 Z"
+          [attr.fill]="leaf.isDark ? '#244c36' : '#356947'"
+          stroke="#c9a45c"
+          stroke-width="0.6"
+        />
+        <path d="M0 3 L0 44" stroke="#e8cb84" stroke-width="1.1" opacity="0.7" />
+      </g>
+      <circle [attr.cx]="leaf.x + 16" cy="14" r="6.5" [attr.fill]="leaf.flowerFill" />
+    }
+  </svg>
+
+  <!-- Hanging Jasmine Garlands + Swinging Temple Bells -->
+  <div class="garland-canopy" aria-hidden="true">
+    <svg class="temple-bell temple-bell--left" viewBox="0 0 44 76">
+      <path d="M22 0 V18" stroke="#e8cb84" stroke-width="2" />
+      <path d="M14 18 Q22 12 30 18 L36 52 Q22 58 8 52 Z" fill="#c9a45c" stroke="#f5e6bf" stroke-width="1" />
+      <circle cx="22" cy="56" r="4.5" fill="#fff8e9" />
+    </svg>
+
+    <div class="jasmine-garlands">
+      @for (strand of jasmineStrands; track $index) {
+        <div class="jasmine-strand">
+          @for (dot of [].constructor(strand.beads); track $index) {
+            <span class="jasmine-bud" [class.jasmine-bud--gold]="$index % 3 === 2"></span>
+          }
+          <span class="rose-tassel"></span>
+        </div>
+      }
+    </div>
+
+    <svg class="temple-bell temple-bell--right" viewBox="0 0 44 76">
+      <path d="M22 0 V18" stroke="#e8cb84" stroke-width="2" />
+      <path d="M14 18 Q22 12 30 18 L36 52 Q22 58 8 52 Z" fill="#c9a45c" stroke="#f5e6bf" stroke-width="1" />
+      <circle cx="22" cy="56" r="4.5" fill="#fff8e9" />
+    </svg>
+  </div>
+
+  <!-- Palatial Sanctuary Frame -->
+  <div class="hero-frame">
+    <div class="palace-arch">
+      <!-- Flanking Banana Palm Motifs on Desktop -->
+      <svg class="banana-palm banana-palm--left" viewBox="0 0 120 380" aria-hidden="true">
+        <path d="M46 380 L51 120 H63 L68 380 Z" fill="#3b6e3c" />
+        <g transform="translate(56 128) rotate(-132)"><path d="M0 0C18 -20 74 -20 92 0C74 16 18 16 0 0Z" fill="#244c36" stroke="#c9a45c" stroke-width="0.8" /></g>
+        <g transform="translate(56 122) rotate(-96)"><path d="M0 0C20 -20 84 -20 105 0C84 16 20 16 0 0Z" fill="#356947" stroke="#c9a45c" stroke-width="0.8" /></g>
+        <g transform="translate(56 126) rotate(-58)"><path d="M0 0C18 -20 76 -20 96 0C76 16 18 16 0 0Z" fill="#244c36" stroke="#c9a45c" stroke-width="0.8" /></g>
+        <g transform="translate(56 140) rotate(-22)"><path d="M0 0C14 -18 58 -18 72 0C58 14 14 14 0 0Z" fill="#356947" stroke="#c9a45c" stroke-width="0.8" /></g>
+        <path d="M62 150q28 8 22 54" stroke="#c9a45c" stroke-width="4" fill="none" />
+        <path d="M84 206q14 14 0 30q-14-16 0-30Z" fill="#872030" />
+      </svg>
+
+      <svg class="banana-palm banana-palm--right" viewBox="0 0 120 380" aria-hidden="true">
+        <path d="M46 380 L51 120 H63 L68 380 Z" fill="#3b6e3c" />
+        <g transform="translate(56 128) rotate(-132)"><path d="M0 0C18 -20 74 -20 92 0C74 16 18 16 0 0Z" fill="#244c36" stroke="#c9a45c" stroke-width="0.8" /></g>
+        <g transform="translate(56 122) rotate(-96)"><path d="M0 0C20 -20 84 -20 105 0C84 16 20 16 0 0Z" fill="#356947" stroke="#c9a45c" stroke-width="0.8" /></g>
+        <g transform="translate(56 126) rotate(-58)"><path d="M0 0C18 -20 76 -20 96 0C76 16 18 16 0 0Z" fill="#244c36" stroke="#c9a45c" stroke-width="0.8" /></g>
+        <g transform="translate(56 140) rotate(-22)"><path d="M0 0C14 -18 58 -18 72 0C58 14 14 14 0 0Z" fill="#356947" stroke="#c9a45c" stroke-width="0.8" /></g>
+        <path d="M62 150q28 8 22 54" stroke="#c9a45c" stroke-width="4" fill="none" />
+        <path d="M84 206q14 14 0 30q-14-16 0-30Z" fill="#872030" />
+      </svg>
+
+      <div class="frame-inner">
+        <!-- Animated Temple Gopuram Crest -->
+        <svg class="gopuram-crest" viewBox="0 0 260 182" aria-hidden="true">
+          <defs>
+            <linearGradient id="gopGold" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#997430" />
+              <stop offset="50%" stop-color="#f5e6bf" />
+              <stop offset="100%" stop-color="#c9a45c" />
+            </linearGradient>
+          </defs>
+          <g class="gop-tier gop-tier--1">
+            <rect x="20" y="150" width="220" height="22" fill="#872030" stroke="#c9a45c" stroke-width="1" />
+            <rect x="13" y="145" width="234" height="6" fill="url(#gopGold)" />
+          </g>
+          <g class="gop-tier gop-tier--2">
+            <rect x="37" y="123" width="186" height="22" fill="#244c36" stroke="#c9a45c" stroke-width="1" />
+            <rect x="30" y="118" width="200" height="6" fill="url(#gopGold)" />
+          </g>
+          <g class="gop-tier gop-tier--3">
+            <rect x="54" y="96" width="152" height="22" fill="#997430" stroke="#f5e6bf" stroke-width="1" />
+            <rect x="47" y="91" width="166" height="6" fill="url(#gopGold)" />
+          </g>
+          <g class="gop-tier gop-tier--4">
+            <rect x="71" y="69" width="118" height="22" fill="#681522" stroke="#c9a45c" stroke-width="1" />
+            <rect x="64" y="64" width="132" height="6" fill="url(#gopGold)" />
+          </g>
+          <g class="gop-tier gop-tier--5">
+            <rect x="88" y="42" width="84" height="22" fill="#244c36" stroke="#c9a45c" stroke-width="1" />
+            <rect x="81" y="37" width="98" height="6" fill="url(#gopGold)" />
+            <path d="M84 37Q130 -2 176 37Z" fill="url(#gopGold)" />
+            <path d="M102 6q7 9 0 16q-7-7 0-16ZM116 6q7 9 0 16q-7-7 0-16ZM130 4q8 10 0 18q-8-8 0-18ZM144 6q7 9 0 16q-7-7 0-16ZM158 6q7 9 0 16q-7-7 0-16Z" fill="#fff8e9" />
+          </g>
+          <rect x="12" y="172" width="236" height="9" fill="#460b14" />
+          <path d="M112 172v-20q18-22 36 0v20Z" fill="#2f1216" stroke="#c9a45c" stroke-width="1.2" />
+        </svg>
+
+        <!-- Tamil & English Header -->
+        <p class="hero-tamil-title tamil-text">{{ config.couple.tamilTitle }}</p>
+        <p class="hero-subtitle-line">
+          {{ config.couple.transliterationTitle }} &middot; {{ config.couple.englishTitle }}
+        </p>
+
+        <p class="hero-blessings">{{ config.couple.blessingsLine }}</p>
+        <p class="hero-lead">{{ config.couple.heroLeadLine }}</p>
+
+        <!-- Stage: Kuthuvilakku Lamps + Couple Names Centerpiece -->
+        <div class="hero-stage">
+          <div class="stage-lamp stage-lamp--left" aria-hidden="true">
+            <app-kuthuvilakku [width]="92" />
+          </div>
+
+          <h1 class="couple-names" aria-label="Jayaprakassh and Manjupriya">
+            <span class="name-line name-line--groom gold-shimmer-text">
+              {{ config.couple.groom }}
+            </span>
+            <span class="name-ampersand" aria-hidden="true">
+              <span class="amp-line"></span>
+              <span class="amp-glyph">{{ config.couple.ampersand }}</span>
+              <span class="amp-line"></span>
+            </span>
+            <span class="name-line name-line--bride gold-shimmer-text">
+              {{ config.couple.bride }}
+            </span>
+          </h1>
+
+          <div class="stage-lamp stage-lamp--right" aria-hidden="true">
+            <app-kuthuvilakku [width]="92" />
+          </div>
+        </div>
+
+        <!-- Mobile Lamp Pair -->
+        <div class="mobile-lamps" aria-hidden="true">
+          <app-kuthuvilakku [width]="58" />
+          <app-kuthuvilakku [width]="58" />
+        </div>
+
+        <!-- Royal Date Seal -->
+        <div class="date-medallion">
+          <span class="date-day">{{ config.couple.weddingDayDisplay }}</span>
+          <span class="date-divider" aria-hidden="true">&#10022;</span>
+          <span class="date-main">{{ config.couple.weddingDateDisplay }}</span>
+        </div>
+
+        <button
+          type="button"
+          class="scroll-cue"
+          (click)="scrollToInvitation()"
+          aria-label="Scroll to wedding invitation details"
+        >
+          <span>Explore Celebration</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
